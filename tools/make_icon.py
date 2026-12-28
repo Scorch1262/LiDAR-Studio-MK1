@@ -37,7 +37,16 @@ def main():
         offset += len(data)
     with open(os.path.join(assets, "icon.ico"), "wb") as f:
         f.write(head + entries + b"".join(imgs))
-    print("icon.ico / icon.png geschrieben")
+    # macOS-Symbol: PNG-Bilder im ICNS-Container (geht ohne iconutil, auch offline)
+    kinds = ((b"icp4", 16), (b"icp5", 32), (b"ic07", 128), (b"ic08", 256), (b"ic09", 512),
+             (b"ic10", 1024), (b"ic11", 32), (b"ic12", 64), (b"ic13", 256), (b"ic14", 512))
+    body = b""
+    for kind, size in kinds:
+        data = png_bytes(size)
+        body += kind + struct.pack(">I", len(data) + 8) + data
+    with open(os.path.join(assets, "icon.icns"), "wb") as f:
+        f.write(b"icns" + struct.pack(">I", len(body) + 8) + body)
+    print("icon.ico / icon.png / icon.icns geschrieben")
     app.quit()
 
 

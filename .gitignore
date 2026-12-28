@@ -5,3 +5,8 @@ dist/
 *.spec
 .venv/
 *.lidar
+offline-kit/wheels/
+offline-kit/wheels-mac/
+offline-kit/installer/
+offline-kit/venv/
+offline-kit/venv-mac/

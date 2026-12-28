@@ -1,4 +1,4 @@
-# LiDAR-Studio-MK1 (v1.0.0)
+# LiDAR-Studio-MK1 (v1.1.0)
 
 Lokales Programm für Windows und macOS, das die Daten eines 2D-LiDAR (z. B. **RPLIDAR A1M8**) anzeigt,
 einen Raum erfasst und bewegte Objekte erkennt. Keine Web-App, keine Cloud.
@@ -23,7 +23,11 @@ Alle Bilder stammen aus der eingebauten Simulation.
 ## Bauen über GitHub Actions
 1. Inhalt dieses Ordners (auch den versteckten Ordner `.github`) in ein Repository legen und pushen.
 2. Unter **Actions** den Lauf abwarten; EXE und Mac-App liegen unter **Artifacts**.
-3. Für ein Release einen Tag setzen: `git tag v1.0.0 && git push --tags`.
+3. Für ein Release einen Tag setzen: `git tag v1.1.0 && git push --tags`.
+
+## Bauen ohne Internet (Offline-Kit)
+Im Ordner [`offline-kit/`](offline-kit/LIESMICH.md): Der Mac lädt einmal alle Pakete, danach entstehen
+die exe auf einem Windows-10-PC und die Mac-App auf dem Mac ohne Internet.
 
 ## Sensor anschließen
 - **Windows:** Treiber „CP210x USB to UART“ von Silicon Labs installieren, falls kein COM-Port erscheint.

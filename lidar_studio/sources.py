@@ -122,9 +122,9 @@ class SerialSource(Source):
                 ser.write(p.pwm_command(0))
                 ser.flush()
                 ser.dtr = True  # Motor aus
-                ser.close()
             except Exception:
-                pass  # Gerät bereits abgezogen
+                pass  # Gerät bereits abgezogen oder ohne DTR-Leitung
+            ser.close()
 
     def _request(self, ser, cmd: int, expect_type: int) -> tuple[int, bytes]:
         ser.reset_input_buffer()
